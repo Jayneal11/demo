@@ -1,0 +1,10 @@
+const header=document.getElementById("header");
+window.addEventListener("scroll",()=>header.classList.toggle("scrolled",window.scrollY>60));
+const toggle=document.querySelector(".nav-toggle");
+const navLinks=document.querySelector(".nav-links");
+toggle.addEventListener("click",()=>{const open=navLinks.classList.toggle("open");toggle.classList.toggle("open",open);toggle.setAttribute("aria-expanded",open);});
+navLinks.querySelectorAll("a").forEach(l=>l.addEventListener("click",()=>{navLinks.classList.remove("open");toggle.classList.remove("open");toggle.setAttribute("aria-expanded","false");}));
+const reveals=document.querySelectorAll(".reveal");
+const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("visible");}),{threshold:.12});
+reveals.forEach(el=>observer.observe(el));
+document.querySelectorAll(".hero .reveal").forEach((el,i)=>{el.style.transitionDelay=i*.12+"s";el.classList.add("visible");});
